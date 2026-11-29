@@ -23,5 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Claude Code（個人用の指示書）
+# Claude Code（個人用の指示書・引き継ぎメモなど）
 CLAUDE.md
+.claude/
