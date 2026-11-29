@@ -19,8 +19,10 @@ const year = new Date().getFullYear(); // ビルドした時点の年
 <html lang="ja">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<!-- favicon（design-system の assets/favicon/ から public/ にコピーしたもの） -->
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<!-- iPhone・iPad でホーム画面に追加したときのアイコン -->
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
