@@ -1,0 +1,41 @@
+---
+// 記事一覧ページ（/blog/）
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import { getAllBlogs } from "../../lib/microcms";
+
+// ビルド時に microCMS から全記事を取得する（新しい順）
+const blogs = await getAllBlogs();
+---
+
+<BaseLayout title="Blog | Taku" description="Taku のブログ記事一覧">
+	<div class="stack stack--lg">
+		<header class="stack stack--sm">
+			<h1 class="page-title">Blog</h1>
+			<p class="page-lead">{blogs.length} 件の記事</p>
+		</header>
+
+		{
+			blogs.length > 0 ? (
+				<div class="stack">
+					{blogs.map((blog) => <BlogCard blog={blog} />)}
+				</div>
+			) : (
+				<p class="page-lead">まだ記事がありません。</p>
+			)
+		}
+	</div>
+</BaseLayout>
+
+<style>
+	.page-title {
+		margin: 0;
+		font-size: var(--font-size-2xl);
+		line-height: var(--line-height-tight);
+	}
+
+	.page-lead {
+		margin: 0;
+		color: var(--color-muted);
+	}
+</style>

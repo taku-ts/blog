@@ -1,6 +1,11 @@
 ---
 // 共通レイアウト（<head>・デザインシステム・フッターはここに入っている）
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BlogCard from "../components/BlogCard.astro";
+import { getAllBlogs } from "../lib/microcms";
+
+// 最新記事3件（ビルド時に取得。getAllBlogs は新しい順で返す）
+const latestBlogs = (await getAllBlogs()).slice(0, 3);
 
 // ===== ページのデータ（ビルド時に1回だけ実行される） =====
 const name = "Taku";
@@ -60,10 +65,24 @@ const links: Link[] = [
 			</div>
 		</section>
 
-		<section class="card stack stack--sm">
-			<h2 class="card__title">Blog</h2>
-			<!-- /blog/ は Phase 3 で作るので、今はリンクにしない -->
-			<p class="card__body">準備中です。</p>
+		<section class="stack">
+			<h2 class="section-title">Latest Posts</h2>
+			{
+				latestBlogs.length > 0 ? (
+					<div class="stack">
+						{latestBlogs.map((blog) => <BlogCard blog={blog} />)}
+					</div>
+				) : (
+					<p class="card__body">まだ記事がありません。</p>
+				)
+			}
+			<!-- 「先へ進む」操作なので右端に置く（矢印も右向き） -->
+			<div class="more">
+				<a class="btn" href="/blog/">
+					すべての記事
+					<iconify-icon class="icon" icon="material-symbols:arrow-forward" aria-hidden="true" />
+				</a>
+			</div>
 		</section>
 	</div>
 </BaseLayout>
@@ -74,6 +93,17 @@ const links: Link[] = [
 		margin: 0;
 		font-size: var(--font-size-2xl);
 		line-height: var(--line-height-tight);
+	}
+
+	.section-title {
+		margin: 0;
+		font-size: var(--font-size-lg);
+		line-height: var(--line-height-tight);
+	}
+
+	.more {
+		display: flex;
+		justify-content: flex-end; /* 中のボタンを右端に寄せる */
 	}
 
 	.hero-role {

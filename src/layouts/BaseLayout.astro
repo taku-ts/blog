@@ -33,6 +33,14 @@ const year = new Date().getFullYear(); // ビルドした時点の年
 	</head>
 	<body>
 		<div class="container">
+			<!-- 全ページ共通のヘッダー（サイト名でトップへ、Blog で記事一覧へ） -->
+			<header class="site-header">
+				<a class="site-title" href="/">{siteOwner}</a>
+				<nav aria-label="サイト内">
+					<a class="btn btn--ghost" href="/blog/">Blog</a>
+				</nav>
+			</header>
+
 			<main class="page">
 				<!-- 各ページの中身がここに入る（Vue の <slot /> と同じ） -->
 				<slot />
@@ -46,8 +54,21 @@ const year = new Date().getFullYear(); // ビルドした時点の年
 </html>
 
 <style>
+	.site-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-block: var(--space-4);
+	}
+
+	.site-title {
+		color: var(--color-text);
+		font-weight: var(--font-weight-bold);
+		text-decoration: none;
+	}
+
 	.page {
-		padding-block: var(--space-8) var(--space-6);
+		padding-block: var(--space-6);
 	}
 
 	.footer {
