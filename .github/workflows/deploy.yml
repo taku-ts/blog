@@ -30,6 +30,12 @@ jobs:
         with:
           # ローカル（.nvmrc）と同じメジャーバージョンに揃える（未指定だと 24）
           node-version: 26
+        # ビルド時に microCMS から記事を取得するための環境変数（.env の代わり）
+        env:
+          # サービスID：秘密ではないので Variables から読む
+          MICROCMS_SERVICE_DOMAIN: ${{ vars.MICROCMS_SERVICE_DOMAIN }}
+          # API キー：Secrets から読む（ログには *** と表示される）
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
 
   # ② デプロイ：①の成果物を GitHub Pages に公開する
   deploy:
