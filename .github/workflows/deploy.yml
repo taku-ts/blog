@@ -8,12 +8,22 @@ on:
     branches: [main]
   # Actions タブから手動で実行できるようにする
   workflow_dispatch:
+  # microCMS の Webhook から起動されたとき（記事の公開・更新・削除など）
+  repository_dispatch:
+    # microCMS の「トリガーイベント名」と同じ名前にする
+    types: [microcms-update]
 
 # このワークフローに与える権限（必要な最小限だけ）
 permissions:
   contents: read # リポジトリのコードを読む
   pages: write # GitHub Pages に公開する
   id-token: write # Pages へのデプロイ時に本人確認トークンを発行する
+
+# 同時に複数回動いたときは、1つずつ順番に実行する（デプロイ同士の競合を防ぐ）
+# cancel-in-progress: false = 実行中のものは止めずに、最後まで終わらせる
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   # ① ビルド：サイトを生成して、成果物としてアップロードする
