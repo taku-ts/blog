@@ -1,0 +1,28 @@
+---
+// 記事一覧ページ（/blog/、/blog/page/2/ …）
+// [...page] は「あってもなくてもよい」URL の変数。なければ /blog/ になる
+import type { GetStaticPaths, Page } from "astro";
+import BlogList from "../../components/BlogList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAllBlogs, type Blog } from "../../lib/microcms";
+import { countTags, paginateBlogs, type TagCount } from "../../lib/pagination";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const blogs = await getAllBlogs(); // 新しい順
+	return paginateBlogs(paginate, blogs, { tags: countTags(blogs) });
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<Blog>;
+	tags: TagCount[];
+}
+
+const { page, tags } = Astro.props;
+
+// 2ページ目からは、検索結果などで区別できるようにページ番号を付ける
+const suffix = page.currentPage > 1 ? `（${page.currentPage}ページ目）` : "";
+---
+
+<BaseLayout title={`Blog${suffix} | Taku`} description={`Taku のブログ記事一覧${suffix}`}>
+	<BlogList heading="Blog" page={page} tags={tags} />
+</BaseLayout>

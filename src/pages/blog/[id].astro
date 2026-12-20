@@ -57,7 +57,7 @@ const revised = formatDate(blog.revisedAt);
 							</span>
 						)
 					}
-					{blog.tags?.map((tag) => <span>#{tag.name}</span>)}
+					{blog.tags?.map((tag) => <a href={`/blog/tags/${tag.id}/`}>#{tag.name}</a>)}
 				</p>
 			</div>
 		</header>
@@ -68,7 +68,7 @@ const revised = formatDate(blog.revisedAt);
 		</div>
 
 		<footer>
-			<a class="btn btn--ghost" href="/blog/">
+			<a class="btn" href="/blog/">
 				<iconify-icon class="icon" icon="material-symbols:arrow-back" aria-hidden="true" />
 				記事一覧へ
 			</a>

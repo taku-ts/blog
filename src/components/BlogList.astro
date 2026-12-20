@@ -1,0 +1,126 @@
+---
+// 記事一覧の中身（全記事の一覧と、タグ別の一覧で使い回す）
+import type { Page } from "astro";
+import type { Blog } from "../lib/microcms";
+import type { TagCount } from "../lib/pagination";
+import BlogCard from "./BlogCard.astro";
+
+interface Props {
+	heading: string; // ページの見出し
+	page: Page<Blog>; // paginate() が作る、1ページ分の記事とページ番号など
+	tags: TagCount[]; // 上に並べるタグ
+	currentTag?: string; // 表示中のタグの id（全記事の一覧なら undefined）
+}
+
+const { heading, page, tags, currentTag } = Astro.props;
+---
+
+<div class="stack stack--lg">
+	<header class="stack stack--sm">
+		<h1 class="page-title">{heading}</h1>
+		<!-- 左に件数、右に RSS リンク -->
+		<div class="page-meta">
+			<p class="page-lead">{page.total} 件の記事</p>
+			<a class="icon-label" href="/blog/rss.xml">
+				<iconify-icon class="icon" icon="material-symbols:rss-feed" aria-hidden="true" />
+				RSS
+			</a>
+		</div>
+	</header>
+
+	{
+		tags.length > 0 && (
+			<nav class="tags" aria-label="タグで絞り込む">
+				{/* aria-current：今いる場所を、読み上げソフトにも伝える（CSS の目印にも使う） */}
+				<a class="tag" href="/blog/" aria-current={currentTag ? undefined : "true"}>
+					すべて
+				</a>
+				{tags.map((tag) => (
+					<a class="tag" href={`/blog/tags/${tag.id}/`} aria-current={tag.id === currentTag ? "true" : undefined}>
+						{tag.name} <span class="tag__count">{tag.count}</span>
+					</a>
+				))}
+			</nav>
+		)
+	}
+
+	{
+		page.data.length > 0 ? (
+			<div class="stack">
+				{page.data.map((blog) => <BlogCard blog={blog} headingLevel="h2" />)}
+			</div>
+		) : (
+			<p class="page-lead">まだ記事がありません。</p>
+		)
+	}
+
+	{
+		/* 1ページに収まるときは出さない */
+		page.lastPage > 1 && (
+			<nav class="pagination" aria-label="ページ移動">
+				{/* 空の span は、「前へ」がなくても「次へ」を右端に置くための場所取り */}
+				{page.url.prev ? <a class="btn" href={page.url.prev} rel="prev">前へ</a> : <span />}
+				<span class="page-lead">{page.currentPage} / {page.lastPage}</span>
+				{page.url.next ? <a class="btn" href={page.url.next} rel="next">次へ</a> : <span />}
+			</nav>
+		)
+	}
+</div>
+
+<style>
+	.page-title {
+		margin: 0;
+		font-size: var(--font-size-2xl);
+		line-height: var(--line-height-tight);
+	}
+
+	.page-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.page-lead {
+		margin: 0;
+		color: var(--color-muted);
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap; /* 入りきらないタグは次の行へ */
+		gap: var(--space-2);
+	}
+
+	.tag {
+		padding: var(--space-1) var(--space-3);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-full);
+		color: var(--color-text);
+		font-size: var(--font-size-sm);
+		text-decoration: none;
+	}
+
+	.tag:hover,
+	.tag[aria-current] {
+		border-color: var(--color-accent);
+		color: var(--color-accent);
+	}
+
+	.tag__count {
+		color: var(--color-muted);
+	}
+
+	.pagination {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr; /* ページ番号をいつも中央に置く */
+		align-items: center;
+	}
+
+	.pagination > :first-child {
+		justify-self: start;
+	}
+
+	.pagination > :last-child {
+		justify-self: end;
+	}
+</style>

@@ -1,0 +1,32 @@
+---
+// タグ別の記事一覧ページ（/blog/tags/github/、/blog/tags/github/page/2/ …）
+import type { GetStaticPaths, Page } from "astro";
+import BlogList from "../../../../components/BlogList.astro";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { getAllBlogs, type Blog } from "../../../../lib/microcms";
+import { countTags, paginateBlogs, type TagCount } from "../../../../lib/pagination";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const blogs = await getAllBlogs();
+	const tags = countTags(blogs);
+	// タグごとに記事を絞り込み、それぞれをページに分ける（flatMap で1つの配列にまとめる）
+	return tags.flatMap((tag) => {
+		const tagged = blogs.filter((blog) => blog.tags?.some((t) => t.id === tag.id));
+		return paginateBlogs(paginate, tagged, { tags, tag }, { tag: tag.id });
+	});
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<Blog>;
+	tags: TagCount[];
+	tag: TagCount;
+}
+
+const { page, tags, tag } = Astro.props;
+
+const suffix = page.currentPage > 1 ? `（${page.currentPage}ページ目）` : "";
+---
+
+<BaseLayout title={`#${tag.name}${suffix} | Taku`} description={`「${tag.name}」の記事一覧${suffix}`}>
+	<BlogList heading={`#${tag.name}`} page={page} tags={tags} currentTag={tag.id} />
+</BaseLayout>
