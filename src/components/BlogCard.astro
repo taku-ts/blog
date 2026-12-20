@@ -32,6 +32,7 @@ const { blog, headingLevel: Heading = "h3" } = Astro.props;
 		<Heading class="card__title">{blog.title}</Heading>
 		{blog.description && <p class="card__body">{blog.description}</p>}
 		<p class="blog-card__meta">
+			{blog.isPr && <span class="blog-card__pr">PR</span>}
 			<time datetime={blog.publishedAt}>{formatDate(blog.publishedAt)}</time>
 			{blog.tags?.map((tag) => <span class="blog-card__tag">#{tag.name}</span>)}
 		</p>
@@ -76,5 +77,13 @@ const { blog, headingLevel: Heading = "h3" } = Astro.props;
 		margin: 0;
 		color: var(--color-muted);
 		font-size: var(--font-size-sm);
+	}
+
+	/* 広告を含む記事の目印。見落とされないよう、ほかの補足より明るい色にする */
+	.blog-card__pr {
+		padding-inline: var(--space-2);
+		border: 1px solid currentColor;
+		border-radius: var(--radius-sm);
+		color: var(--color-text);
 	}
 </style>

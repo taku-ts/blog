@@ -62,6 +62,15 @@ const revised = formatDate(blog.revisedAt);
 			</div>
 		</header>
 
+		<!-- 広告を含む記事だけ、本文より前に知らせる（ステマ規制への対応） -->
+		{
+			blog.isPr && (
+				<p class="pr-note">
+					<strong>PR</strong> この記事には広告（アフィリエイトリンク）が含まれています。
+				</p>
+			)
+		}
+
 		<!-- 本文：microCMS のリッチエディタが返す HTML をそのまま出力する -->
 		<div class="prose">
 			<Fragment set:html={blog.content} />
@@ -110,6 +119,14 @@ const revised = formatDate(blog.revisedAt);
 		margin: 0;
 		color: var(--color-muted);
 		font-size: var(--font-size-sm);
+	}
+
+	.pr-note {
+		margin: 0;
+		padding: var(--space-3) var(--space-4);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
 	}
 
 	/* ===== 本文（set:html の中身） =====

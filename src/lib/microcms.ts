@@ -16,6 +16,7 @@ export type Blog = {
 	content: string; // リッチエディタの HTML
 	eyecatch?: { url: string; width: number; height: number };
 	tags?: Tag[];
+	isPr?: boolean; // 広告（アフィリエイトリンクなど）を含む記事なら true。項目を足す前の記事では値がないことがある
 	// 以下は microCMS が自動で付ける日付（ISO 8601 形式の文字列）
 	publishedAt: string; // 最初に公開した日時
 	revisedAt: string; // 最後に公開し直した日時
