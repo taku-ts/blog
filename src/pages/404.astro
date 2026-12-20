@@ -1,0 +1,47 @@
+---
+// 存在しない URL を開いたときのページ
+// ビルドすると dist/404.html になり、GitHub Pages が自動で使ってくれる
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="ページが見つかりません | Taku" description="お探しのページは見つかりませんでした">
+	<div class="stack stack--lg">
+		<header class="stack stack--sm">
+			<p class="code">404</p>
+			<h1 class="title">ページが見つかりません</h1>
+			<p class="lead">URL が間違っているか、ページが移動・削除された可能性があります。</p>
+		</header>
+
+		<div class="actions">
+			<a class="btn" href="/">トップへ</a>
+			<a class="btn" href="/blog/">記事一覧へ</a>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.code {
+		margin: 0;
+		color: var(--color-accent);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xl);
+		font-weight: var(--font-weight-bold);
+	}
+
+	.title {
+		margin: 0;
+		font-size: var(--font-size-2xl);
+		line-height: var(--line-height-tight);
+	}
+
+	.lead {
+		margin: 0;
+		color: var(--color-muted);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+</style>
