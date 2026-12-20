@@ -1,0 +1,6 @@
+# すべての検索ロボットに、全ページの巡回を許可する
+User-agent: *
+Allow: /
+
+# ページ一覧（サイトマップ）の場所
+Sitemap: https://taku-ts.com/sitemap-index.xml

@@ -12,6 +12,9 @@ interface Props {
 
 const { title, description } = Astro.props;
 
+// 今のページのパス（/blog/ など）に、astro.config.mjs の site（https://taku-ts.com）を付ける
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
 const siteOwner = "Taku";
 const year = new Date().getFullYear(); // ビルドした時点の年
 ---
@@ -27,6 +30,8 @@ const year = new Date().getFullYear(); // ビルドした時点の年
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title}</title>
+		<!-- このページの正式な URL を検索エンジンに伝える -->
+		<link rel="canonical" href={canonicalUrl} />
 		<!-- サイトの URL を登録するだけで、RSS リーダーがフィードを見つけられるようにする -->
 		<link rel="alternate" type="application/rss+xml" title="Taku's Blog" href="/blog/rss.xml" />
 

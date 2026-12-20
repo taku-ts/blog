@@ -1,11 +1,15 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
 	// 公開URL（sitemap・canonical・RSSなど絶対URLの生成に使う）
 	// 独自ドメイン前提なので base は設定しない
 	site: 'https://taku-ts.com',
+
+	// ビルド時に全ページの URL を集めて sitemap を作る
+	integrations: [sitemap()],
 
 	// 環境変数の定義（.env または GitHub Secrets から読み込む。未設定ならエラーになる）
 	env: {
