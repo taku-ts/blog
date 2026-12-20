@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets"; // ビルド時に画像を縮小・変換してくれる Astro 標準の部品
+import avatar from "@taku-ts/design-system/assets/avatar.webp";
 // 共通レイアウト（<head>・デザインシステム・フッターはここに入っている）
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlogCard from "../components/BlogCard.astro";
@@ -33,10 +35,14 @@ const links: Link[] = [
 
 <BaseLayout title={title} description={description}>
 	<div class="stack stack--lg">
-		<!-- ヒーロー：名前と肩書き -->
-		<header class="stack stack--sm">
-			<h1 class="hero-name">{name}</h1>
-			<p class="hero-role">{role}</p>
+		<!-- ヒーロー：アバターの右に名前と肩書き -->
+		<header class="hero">
+			<!-- 隣に名前があるので alt は空（読み上げの重複を防ぐ）。最初に見える画像なので遅延読み込みしない -->
+			<Image class="hero-avatar" src={avatar} alt="" width={80} height={80} densities={[1, 2]} loading="eager" />
+			<div class="stack stack--sm">
+				<h1 class="hero-name">{name}</h1>
+				<p class="hero-role">{role}</p>
+			</div>
 		</header>
 
 		<section class="card stack stack--sm">
@@ -89,6 +95,16 @@ const links: Link[] = [
 
 <!-- このページだけの見た目。値はデザインシステムのトークンだけを使う -->
 <style>
+	.hero {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+	}
+
+	.hero-avatar {
+		flex-shrink: 0; /* 画面が狭くても縮めない */
+	}
+
 	.hero-name {
 		margin: 0;
 		font-size: var(--font-size-2xl);
