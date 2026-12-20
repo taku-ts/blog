@@ -18,7 +18,7 @@ const blogs = await getAllBlogs();
 		{
 			blogs.length > 0 ? (
 				<div class="stack">
-					{blogs.map((blog) => <BlogCard blog={blog} />)}
+					{blogs.map((blog) => <BlogCard blog={blog} headingLevel="h2" />)}
 				</div>
 			) : (
 				<p class="page-lead">まだ記事がありません。</p>

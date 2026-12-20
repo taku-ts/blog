@@ -5,9 +5,12 @@ import { formatDate } from "../lib/date";
 
 interface Props {
 	blog: Blog;
+	// 見出しの段階。直前の見出しに合わせて選ぶ（h1 の直下なら h2、h2 の中なら h3）
+	headingLevel?: "h2" | "h3";
 }
 
-const { blog } = Astro.props;
+// 変数をタグ名として使うときは、大文字で始める必要がある（<Heading>）
+const { blog, headingLevel: Heading = "h3" } = Astro.props;
 ---
 
 <!-- カード全体を1つのリンクにする（どこを押しても記事へ移動できる） -->
@@ -26,7 +29,7 @@ const { blog } = Astro.props;
 		)
 	}
 	<div class="blog-card__text stack stack--sm">
-		<h3 class="card__title">{blog.title}</h3>
+		<Heading class="card__title">{blog.title}</Heading>
 		{blog.description && <p class="card__body">{blog.description}</p>}
 		<p class="blog-card__meta">
 			<time datetime={blog.publishedAt}>{formatDate(blog.publishedAt)}</time>

@@ -28,8 +28,8 @@ const year = new Date().getFullYear(); // ビルドした時点の年
 		<meta name="description" content={description} />
 		<title>{title}</title>
 
-		<!-- アイコン表示用（Iconify Web Component）。is:inline = Astro に加工させず、そのまま出力する -->
-		<script is:inline src="https://code.iconify.design/iconify-icon/3.0.5/iconify-icon.min.js"></script>
+		<!-- アイコン表示用（Iconify Web Component）。is:inline = Astro に加工させず、そのまま出力する／defer = 裏で読み込み、HTML の表示を止めない -->
+		<script is:inline defer src="https://code.iconify.design/iconify-icon/3.0.5/iconify-icon.min.js"></script>
 	</head>
 	<body>
 		<div class="container">
