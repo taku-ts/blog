@@ -1,0 +1,31 @@
+# Dependabot の設定ファイルの形式（2 で固定）
+version: 2
+
+updates:
+  # ① npm のパッケージ（package.json に書いてあるもの）
+  - package-ecosystem: npm
+    directory: / # package.json がある場所
+    schedule:
+      interval: monthly # 月に1回調べる
+      timezone: Asia/Tokyo
+    # 公開から7日たった版だけを提案する（公開直後の不具合や不正な版を避ける）
+    cooldown:
+      default-days: 7
+    # 小さな更新は1つの PR にまとめる（大きな更新は個別に届く）
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    # 自作のデザインシステムは、自分でタグを変えて更新するので対象外
+    ignore:
+      - dependency-name: "@taku-ts/design-system"
+
+  # ② GitHub Actions の部品（workflows の中の uses: に書いてあるもの）
+  - package-ecosystem: github-actions
+    directory: / # これで .github/workflows/ を見てくれる
+    schedule:
+      interval: monthly
+      timezone: Asia/Tokyo
+    # すべて1つの PR にまとめる
+    groups:
+      actions:
+        patterns: ["*"]
