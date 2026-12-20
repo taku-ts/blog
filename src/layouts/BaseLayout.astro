@@ -74,8 +74,22 @@ const year = new Date().getFullYear(); // ビルドした時点の年
 
 			<footer class="footer">
 				<small>&copy; {year} {siteOwner}</small>
+				<small><a href="/privacy/">プライバシーポリシー</a></small>
 			</footer>
 		</div>
+
+		<!-- アクセス解析（Cloudflare Web Analytics）。自分の開発中のアクセスを数えないよう、本番用のビルドにだけ入れる -->
+		<!-- token はサイトの番号で、公開されても問題ない（秘密情報ではない） -->
+		{
+			import.meta.env.PROD && (
+				<script
+					is:inline
+					type="module"
+					src="https://static.cloudflareinsights.com/beacon.min.js"
+					data-cf-beacon='{"token": "935e58aa9df947449d09618e46a3ff2f"}'
+				/>
+			)
+		}
 	</body>
 </html>
 
@@ -98,6 +112,10 @@ const year = new Date().getFullYear(); // ビルドした時点の年
 	}
 
 	.footer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-2) var(--space-4);
 		padding-block: var(--space-6);
 		border-top: 1px solid var(--color-border);
 		color: var(--color-muted);
