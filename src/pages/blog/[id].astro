@@ -1,9 +1,12 @@
 ---
 // 記事詳細ページ（/blog/{id}/）
 // [id] はファイル名の一部が URL の変数になる「動的ルート」（Nuxt の pages/blog/[id].vue と同じ）
+import type { ComponentProps } from "astro/types";
 import type { GetStaticPaths } from "astro";
+import { Code } from "astro:components"; // ビルド時にコードへ色を付ける Astro 標準の部品
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getAllBlogs, type Blog } from "../../lib/microcms";
+import { splitContent } from "../../lib/content";
 import { formatDate } from "../../lib/date";
 
 // SSG では「どの id のページを作るか」をビルド時に全部決める必要がある
@@ -25,6 +28,9 @@ const { blog } = Astro.props;
 // 公開し直した日が公開日と違うときだけ「更新日」を出す
 const published = formatDate(blog.publishedAt);
 const revised = formatDate(blog.revisedAt);
+
+// <Code> が受け付ける言語名の型（microCMS から来るのはただの文字列なので、型を合わせるために使う）
+type Lang = ComponentProps<typeof Code>["lang"];
 ---
 
 <BaseLayout title={`${blog.title} | Taku`} description={blog.description ?? blog.title} ogType="article">
@@ -71,9 +77,17 @@ const revised = formatDate(blog.revisedAt);
 			)
 		}
 
-		<!-- 本文：microCMS のリッチエディタが返す HTML をそのまま出力する -->
+		<!-- 本文：microCMS のリッチエディタが返す HTML をそのまま出力し、コードだけ色分けする -->
 		<div class="prose">
-			<Fragment set:html={blog.content} />
+			{
+				splitContent(blog.content).map((part) =>
+					part.type === "code" ? (
+						<Code code={part.code} lang={part.lang as Lang} theme="github-dark-default" />
+					) : (
+						<Fragment set:html={part.html} />
+					),
+				)
+			}
 		</div>
 
 		<footer>
@@ -169,6 +183,10 @@ const revised = formatDate(blog.revisedAt);
 		border-radius: var(--radius-sm);
 	}
 
+	.prose :global(figure) {
+		margin-inline: 0; /* ブラウザ標準の左右の余白を消し、画像を本文の幅いっぱいに出す */
+	}
+
 	.prose :global(blockquote) {
 		margin-inline: 0;
 		padding-left: var(--space-4);
@@ -189,8 +207,30 @@ const revised = formatDate(blog.revisedAt);
 		padding: var(--space-4);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-md);
-		background: var(--color-surface);
+		background: var(--color-surface) !important; /* <Code> が直接付ける背景色より優先する */
 		line-height: var(--line-height-tight);
+	}
+
+	/* ファイル名：microCMS は <div data-filename="ファイル名"> でコードを囲んで返す
+	   attr() でその値を取り出し、コードの上に見出しとして出す */
+	.prose :global([data-filename]::before) {
+		content: attr(data-filename);
+		display: block;
+		padding: var(--space-2) var(--space-4);
+		border: 1px solid var(--color-border);
+		border-bottom: none;
+		border-radius: var(--radius-md) var(--radius-md) 0 0;
+		color: var(--color-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-sm);
+		overflow-wrap: anywhere; /* 長いファイル名は折り返す */
+	}
+
+	/* ファイル名とコードをすき間なくつなげる */
+	.prose :global([data-filename] > pre) {
+		margin: 0;
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
 	}
 
 	.prose :global(pre code) {
@@ -208,6 +248,11 @@ const revised = formatDate(blog.revisedAt);
 	.prose :global(td) {
 		padding: var(--space-2) var(--space-3);
 		border: 1px solid var(--color-border);
+	}
+
+	/* microCMS は表のセルの中身を <p> で囲むので、段落の余白を消す */
+	.prose :global(:is(th, td) > p) {
+		margin: 0;
 	}
 
 	.prose :global(hr) {
