@@ -12,7 +12,14 @@ const blogs = await getAllBlogs();
 	<div class="stack stack--lg">
 		<header class="stack stack--sm">
 			<h1 class="page-title">Blog</h1>
-			<p class="page-lead">{blogs.length} 件の記事</p>
+			<!-- 左に件数、右に RSS リンク -->
+			<div class="page-meta">
+				<p class="page-lead">{blogs.length} 件の記事</p>
+				<a class="icon-label" href="/blog/rss.xml">
+					<iconify-icon class="icon" icon="material-symbols:rss-feed" aria-hidden="true" />
+					RSS
+				</a>
+			</div>
 		</header>
 
 		{
@@ -32,6 +39,12 @@ const blogs = await getAllBlogs();
 		margin: 0;
 		font-size: var(--font-size-2xl);
 		line-height: var(--line-height-tight);
+	}
+
+	.page-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
 	}
 
 	.page-lead {
