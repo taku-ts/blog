@@ -27,7 +27,7 @@ const published = formatDate(blog.publishedAt);
 const revised = formatDate(blog.revisedAt);
 ---
 
-<BaseLayout title={`${blog.title} | Taku`} description={blog.description ?? blog.title}>
+<BaseLayout title={`${blog.title} | Taku`} description={blog.description ?? blog.title} ogType="article">
 	<article class="stack stack--lg">
 		<!-- アイキャッチ（正方形が多い）はタイトルの横に小さく並べる。一覧のカードと同じ並び -->
 		<header class="article-header">
